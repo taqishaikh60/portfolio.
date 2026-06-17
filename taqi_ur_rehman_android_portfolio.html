@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taqi Ur Rehman | Mobile Application Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for Clean Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        android: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e', /* Vibrant Android Green */
+                            600: '#16a34a',
+                            950: '#052e16',
+                        },
+                        obsidian: {
+                            50: '#f4f6f7',
+                            900: '#0B1215', /* Deep Obsidian Base Background */
+                            800: '#121B20', /* Sleek Premium Card Color */
+                            700: '#1B272C', /* Hover Highlight Accent */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-glow {
+            box-shadow: 0 0 40px -10px rgba(34, 197, 94, 0.12);
+        }
+        .project-card {
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .active-project {
+            background-color: rgba(18, 27, 32, 0.95);
+        }
+        /* Custom scrollbar design */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B272C;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-900 text-slate-100 font-sans selection:bg-android-500 selection:text-obsidian-900 overflow-x-hidden">
+
+    <!-- Toast Alert for copying contact details -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out bg-obsidian-800 border border-android-500/30 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+        <div class="w-2.5 h-2.5 bg-android-500 rounded-full animate-pulse"></div>
+        <span id="toast-message" class="text-xs font-semibold">Details Copied!</span>
+    </div>
+
+    <!-- Soft Ambient Light Glows -->
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-android-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-[40%] right-10 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="sticky top-0 z-40 w-full bg-obsidian-900/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-android-500/10 border border-android-500/20 rounded-xl flex items-center justify-center">
+                    <i class="fa-brands fa-android text-android-500 text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-sm tracking-wide block text-white">Taqi Ur Rehman</span>
+                    <span class="text-[9px] text-android-500 tracking-wider uppercase block font-bold">Android Developer</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-6 text-[10px] font-bold tracking-widest uppercase text-slate-400">
+                <a href="#details" class="hover:text-android-500 transition-colors">1. Details</a>
+                <a href="#about" class="hover:text-android-500 transition-colors">2. About</a>
+                <a href="#experience" class="hover:text-android-500 transition-colors">3. Experience</a>
+                <a href="#education" class="hover:text-android-500 transition-colors">4. Education</a>
+                <a href="#skills" class="hover:text-android-500 transition-colors">5. Skills</a>
+                <a href="#projects" class="hover:text-android-500 transition-colors text-android-500">6. Projects</a>
+            </div>
+
+            <div>
+                <a href="mailto:taqishaikh60@gmail.com" class="px-3.5 py-1.5 border border-android-500/30 hover:border-android-500 text-android-500 hover:bg-android-500/5 font-bold rounded-lg text-[10px] tracking-wider uppercase transition-all duration-300">
+                    Contact
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- STEP 1: NAME AND OTHER DETAILS -->
+    <section id="details" class="relative max-w-6xl mx-auto px-6 pt-12 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Intro Left -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 bg-obsidian-800 border border-white/5 px-3 py-1.5 rounded-full text-[10px] font-bold text-slate-300">
+                    <span class="w-2 h-2 bg-android-500 rounded-full animate-ping"></span>
+                    <span>Ready for New Android Mobile Roles</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    Taqi Ur Rehman
+                </h1>
+                <p class="text-lg sm:text-xl font-bold text-android-500">
+                    Mobile Application Developer
+                </p>
+
+                <!-- Information Grid with Copy Feature -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs text-slate-300">
+                    
+                    <div class="flex items-center justify-between p-3 bg-obsidian-800/60 rounded-xl border border-white/5 hover:border-android-500/20 transition-all">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-7 h-7 bg-android-500/10 rounded-lg flex items-center justify-center text-android-500 text-xs flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="block text-[8px] text-slate-500 uppercase font-extrabold">Email Address</span>
+                                <span class="block truncate font-mono text-xs text-slate-300">taqishaikh60@gmail.com</span>
+                            </div>
+                        </div>
+                        <button onclick="copyText('taqishaikh60@gmail.com', 'Email copied!')" class="text-slate-500 hover:text-android-500 p-1.5 transition-colors" title="Copy Email">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-obsidian-800/60 rounded-xl border border-white/5 hover:border-android-500/20 transition-all">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-7 h-7 bg-android-500/10 rounded-lg flex items-center justify-center text-android-500 text-xs flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[8px] text-slate-500 uppercase font-extrabold">Call / WhatsApp</span>
+                                <span class="block font-mono text-xs text-slate-300">+923341855011</span>
+                            </div>
+                        </div>
+                        <button onclick="copyText('+923341855011', 'Phone number copied!')" class="text-slate-500 hover:text-android-500 p-1.5 transition-colors" title="Copy Number">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-obsidian-800/60 rounded-xl border border-white/5 sm:col-span-1">
+                        <div class="w-7 h-7 bg-android-500/10 rounded-lg flex items-center justify-center text-android-500 text-xs flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[8px] text-slate-500 uppercase font-extrabold">Location</span>
+                            <span class="text-xs text-slate-300 font-semibold block">Jamshoro, Pakistan</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-obsidian-800/60 rounded-xl border border-white/5 hover:border-android-500/20 transition-all">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-7 h-7 bg-android-500/10 rounded-lg flex items-center justify-center text-android-500 text-xs flex-shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="block text-[8px] text-slate-500 uppercase font-extrabold">LinkedIn Connect</span>
+                                <span class="block truncate font-mono text-xs text-slate-300">taqi-ur-rehman</span>
+                            </div>
+                        </div>
+                        <a href="https://www.linkedin.com/in/taqi-ur-rehman-a49192305" target="_blank" class="text-slate-500 hover:text-android-500 p-1.5 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-between p-3 bg-obsidian-800/60 rounded-xl border border-white/5 hover:border-android-500/20 transition-all sm:col-span-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-7 h-7 bg-android-500/10 rounded-lg flex items-center justify-center text-android-500 text-xs flex-shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="block text-[8px] text-slate-500 uppercase font-extrabold">Open Source Github Repos</span>
+                                <span class="block truncate font-mono text-xs text-slate-300">github.com/taqishaikh60</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/taqishaikh60" target="_blank" class="text-slate-500 hover:text-android-500 p-1.5 transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                    <a href="#projects" class="px-5 py-3 bg-android-500 hover:bg-android-600 text-obsidian-900 font-bold rounded-xl text-center text-xs tracking-wider uppercase transition-all duration-300 shadow-lg shadow-android-500/10 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-mobile-screen text-xs"></i>
+                        Simulate My Applications
+                    </a>
+                    <a href="mailto:taqishaikh60@gmail.com" class="px-5 py-3 bg-obsidian-800 hover:bg-obsidian-700 border border-white/5 text-slate-200 font-bold rounded-xl text-center text-xs tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-paper-plane text-xs"></i>
+                        Send Email
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Frame Right -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative w-64 sm:w-72 aspect-square group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-android-500 to-emerald-500 rounded-[32px] blur opacity-15 group-hover:opacity-30 transition duration-500"></div>
+                    <div class="relative w-full h-full bg-obsidian-800 rounded-[32px] border border-white/10 p-5 flex flex-col justify-between overflow-hidden">
+                        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1b272c_1px,transparent_1px),linear-gradient(to_bottom,#1b272c_1px,transparent_1px)] bg-[size:1rem_1rem] opacity-10"></div>
+                        
+                        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+                            <span class="text-[9px] text-slate-500 font-mono">mobile_developer_profile.kt</span>
+                            <span class="text-[8px] bg-android-500/10 text-android-500 px-2 py-0.5 rounded-full font-bold">Online</span>
+                        </div>
+
+                        <!-- Mini Code Illustration -->
+                        <div class="relative flex-grow flex flex-col items-center justify-center py-4 z-10">
+                            <div class="w-20 h-20 rounded-2xl border border-android-500/20 bg-obsidian-900 flex items-center justify-center shadow-inner text-android-500">
+                                <i class="fa-solid fa-code text-3xl"></i>
+                            </div>
+                            <h3 class="mt-3.5 font-bold text-sm text-white">Taqi Ur Rehman</h3>
+                            <p class="text-xs text-slate-400">Mobile Developer Specialist</p>
+                            <p class="text-[10px] text-slate-500 mt-1">
+                                <i class="fa-solid fa-location-dot text-android-500 mr-0.5"></i> Jamshoro, Sindh
+                            </p>
+                        </div>
+
+                        <div class="bg-obsidian-900 rounded-xl p-2.5 border border-white/5">
+                            <span class="text-[10px] font-mono text-emerald-400">
+                                <span class="text-blue-400">val</span> isReadyToHire = <span class="text-amber-400">true</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT -->
+    <section id="about" class="bg-obsidian-800/40 py-16 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl">
+                <span class="text-[10px] text-android-500 font-bold uppercase tracking-widest">Step 2 of 6</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">About Me</h2>
+                <div class="w-10 h-1 bg-android-500 mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        I am a versatile <strong class="text-android-500">Mobile Application Developer</strong> with <strong class="text-white">2 years of experience</strong>. I focus on writing fast, beautiful, and secure mobile apps using <strong class="text-white">Java and Kotlin</strong>.
+                    </p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        I am great at adding Cloud Services (like Firebase), database storage, and making beautiful user interfaces. I love building practical mobile layouts and writing clean code that is easy to update and scale.
+                    </p>
+                </div>
+                
+                <div class="space-y-3.5 bg-obsidian-800/80 p-5 rounded-2xl border border-white/5">
+                    <h3 class="text-white font-bold text-xs uppercase tracking-wider">How I Build Great Applications:</h3>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-square-check text-android-500 mt-0.5"></i>
+                            <span><strong>Custom Interface Layouts:</strong> Building simple, modern, and fluid interfaces.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-square-check text-android-500 mt-0.5"></i>
+                            <span><strong>Fast Local & Cloud Data:</strong> Integrating Firebase and SQLite databases.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-square-check text-android-500 mt-0.5"></i>
+                            <span><strong>Easy Solutions:</strong> Translating hard ideas into easy, user-friendly features.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCE -->
+    <section id="experience" class="py-16 max-w-6xl mx-auto px-6">
+        <div class="max-w-2xl mb-10">
+            <span class="text-[10px] text-android-500 font-bold uppercase tracking-widest">Step 3 of 6</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Work Experience</h2>
+            <div class="w-10 h-1 bg-android-500 mt-3 rounded-full"></div>
+        </div>
+
+        <div class="space-y-6">
+            <!-- Internship Card 1: CodexCue (New) -->
+            <div class="bg-obsidian-800/60 p-6 rounded-2xl border border-white/5 space-y-5 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-android-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-android-500/10 border border-android-500/20 rounded-xl flex items-center justify-center text-android-500 text-lg">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Android App Developer Intern</h3>
+                            <p class="text-xs text-slate-400">CodexCue Software Solutions</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="inline-block px-2.5 py-0.5 bg-android-500/10 text-android-500 text-[10px] font-bold rounded-full">
+                            Completed Professional Internship
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5">
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        🚀 Successfully wrapped up my professional internship at CodexCue Software Solutions. During my time here, I worked on exciting apps, gaining hands-on experience with Java, XML structures, and Firebase.
+                    </p>
+                    
+                    <h4 class="text-[10px] font-bold text-white uppercase tracking-wider">What I Worked On & Built:</h4>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-mobile-screen-button text-android-500 mt-0.5"></i>
+                            <span>Built a responsive <strong>Flashlight App</strong> with modern layout controls.</span>
+                        </li>
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-calculator text-android-500 mt-0.5"></i>
+                            <span>Designed a <strong>Calculator App</strong> focusing on state layout calculations.</span>
+                        </li>
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-note-sticky text-android-500 mt-0.5"></i>
+                            <span>Developed a <strong>Notes-Taking App</strong> with simple storage layouts and inputs.</span>
+                        </li>
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-cubes text-android-500 mt-0.5"></i>
+                            <span>Sharpened skills in <strong>Java, XML, and Firebase</strong> to build easy-to-use interfaces.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Internship Card 2: IIT Hyderabad (Existing) -->
+            <div class="bg-obsidian-800/60 p-6 rounded-2xl border border-white/5 space-y-5 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-android-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-android-500/10 border border-android-500/20 rounded-xl flex items-center justify-center text-android-500 text-lg">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">Android App Dev Intern</h3>
+                            <p class="text-xs text-slate-400">IIT Hyderabad – Hyderabad, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="inline-block px-2.5 py-0.5 bg-android-500/10 text-android-500 text-[10px] font-bold rounded-full">
+                            Apr 2024 – Jun 2024
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5">
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Had the privilege of working on professional Android mobile apps using Java and XML within team structures during my internship.
+                    </p>
+                    
+                    <h4 class="text-[10px] font-bold text-white uppercase tracking-wider">What I Worked On & Built:</h4>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-compass-drafting text-android-500 mt-0.5"></i>
+                            <span>Created and improved dynamic UI components using Android Studio and Java.</span>
+                        </li>
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-link text-android-500 mt-0.5"></i>
+                            <span>Handled user inputs and connected external APIs to backend engines.</span>
+                        </li>
+                        <li class="flex items-start gap-2 p-2.5 bg-obsidian-900/50 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-vial text-android-500 mt-0.5"></i>
+                            <span>Debugged and solved code problems to stop app crashes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EDUCATION -->
+    <section id="education" class="bg-obsidian-800/40 py-16 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-10">
+                <span class="text-[10px] text-android-500 font-bold uppercase tracking-widest">Step 4 of 6</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Education & Certifications</h2>
+                <div class="w-10 h-1 bg-android-500 mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Academic Degree Card -->
+                <div class="lg:col-span-8 bg-obsidian-800 p-6 rounded-2xl border border-white/5 flex flex-col sm:flex-row gap-5 justify-between items-start">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 bg-android-500/10 border border-android-500/20 rounded-xl flex items-center justify-center text-android-500 text-lg flex-shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-android-500 font-bold tracking-widest uppercase font-mono">Bachelor's Degree</span>
+                            <h3 class="text-base font-bold text-white mt-0.5">Bachelors of Software Engineering</h3>
+                            <p class="text-xs text-slate-300">Quaid e Awam University Nawabshah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-left sm:text-right">
+                        <span class="inline-block px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-full">
+                            GPA: 3.5
+                        </span>
+                        <p class="text-xs text-slate-400 mt-1.5 font-bold">Dec 2022 – Sep 2026</p>
+                    </div>
+                </div>
+
+                <!-- Short Summary Card -->
+                <div class="lg:col-span-4 bg-obsidian-900 p-5 rounded-2xl border border-white/5 flex flex-col justify-center">
+                    <h4 class="text-[10px] font-bold text-white uppercase tracking-wider mb-1.5">Acquired Base:</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        My software engineering background gives me strong skills in Object-Oriented Programming (OOP), databases, and clean app layouts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Certification Achieved Card -->
+            <div class="mt-6 bg-obsidian-800 p-6 rounded-2xl border border-white/5 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-android-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4 mb-4">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 bg-android-500/10 border border-android-500/20 rounded-xl flex items-center justify-center text-android-500 text-lg flex-shrink-0">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] text-android-500 font-bold tracking-widest uppercase font-mono">Udemy Credentials</span>
+                            <h3 class="text-base font-bold text-white mt-0.5">The Complete Android & Kotlin App Development A-Z Bootcamp</h3>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <span class="inline-block px-2.5 py-0.5 bg-android-500/10 text-android-500 text-[10px] font-bold rounded-full">
+                            Completed: 20 Dec 2025
+                        </span>
+                        <p class="text-[9px] text-slate-500 mt-1">Instructors: K. Jonood, S. Mazidi</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-300">
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-[10px] uppercase tracking-wider text-android-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i> Applications Built:
+                        </h4>
+                        <ul class="space-y-1 pl-1">
+                            <li>• Simple & Advanced Calculators</li>
+                            <li>• Guess Number Game</li>
+                            <li>• Notes App</li>
+                            <li>• Other practical real-world Android apps</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-[10px] uppercase tracking-wider text-android-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i> Key Skills Gained:
+                        </h4>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 bg-obsidian-900 text-[10px] text-slate-300 rounded border border-white/5">Kotlin OOP</span>
+                            <span class="px-2 py-0.5 bg-obsidian-900 text-[10px] text-slate-300 rounded border border-white/5">UI Layouts</span>
+                            <span class="px-2 py-0.5 bg-obsidian-900 text-[10px] text-slate-300 rounded border border-white/5">API Calls</span>
+                            <span class="px-2 py-0.5 bg-obsidian-900 text-[10px] text-slate-300 rounded border border-white/5">Clean Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SKILLS -->
+    <section id="skills" class="py-16 max-w-6xl mx-auto px-6">
+        <div class="max-w-2xl mb-10">
+            <span class="text-[10px] text-android-500 font-bold uppercase tracking-widest">Step 5 of 6</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Technical Skills</h2>
+            <div class="w-10 h-1 bg-android-500 mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Coding Languages -->
+            <div class="bg-obsidian-800/85 p-5 rounded-2xl border border-white/5 space-y-3.5 hover:border-android-500/20 transition-all">
+                <div class="w-8 h-8 bg-android-500/10 rounded-xl flex items-center justify-center text-android-500">
+                    <i class="fa-solid fa-terminal text-xs"></i>
+                </div>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Languages</h3>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                    <li class="flex items-center justify-between"><span>Kotlin</span> <span class="text-android-500 font-bold font-mono">Expert</span></li>
+                    <li class="flex items-center justify-between"><span>Java</span> <span class="text-android-500 font-bold font-mono">Expert</span></li>
+                    <li class="flex items-center justify-between"><span>Python</span> <span class="text-slate-400 font-mono">Intermediate</span></li>
+                    <li class="flex items-center justify-between"><span>XML layouts</span> <span class="text-android-500 font-bold font-mono">Strong</span></li>
+                </ul>
+            </div>
+
+            <!-- UI Frameworks -->
+            <div class="bg-obsidian-800/85 p-5 rounded-2xl border border-white/5 space-y-3.5 hover:border-android-500/20 transition-all">
+                <div class="w-8 h-8 bg-android-500/10 rounded-xl flex items-center justify-center text-android-500">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                </div>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">UI Frameworks</h3>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                    <li class="flex items-center justify-between"><span>Jetpack Compose</span> <span class="text-android-500 font-mono font-bold">Modern</span></li>
+                    <li class="flex items-center justify-between"><span>JavaFX</span> <span class="text-slate-400 font-mono">Desktop</span></li>
+                    <li class="flex items-center justify-between"><span>Figma Design</span> <span class="text-slate-400 font-mono">Layouts</span></li>
+                    <li class="flex items-center justify-between"><span>UI/UX Polish</span> <span class="text-android-500 font-mono font-bold">Fluid</span></li>
+                </ul>
+            </div>
+
+            <!-- Cloud Databases -->
+            <div class="bg-obsidian-800/85 p-5 rounded-2xl border border-white/5 space-y-3.5 hover:border-android-500/20 transition-all">
+                <div class="w-8 h-8 bg-android-500/10 rounded-xl flex items-center justify-center text-android-500">
+                    <i class="fa-solid fa-cloud text-xs"></i>
+                </div>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Cloud & Storage</h3>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                    <li class="flex items-center justify-between"><span>Firebase RTD</span> <span class="text-android-500 font-mono font-bold">Realtime</span></li>
+                    <li class="flex items-center justify-between"><span>SQLite</span> <span class="text-android-500 font-mono font-bold">Local</span></li>
+                    <li class="flex items-center justify-between"><span>REST APIs</span> <span class="text-slate-400 font-mono">Connect</span></li>
+                    <li class="flex items-center justify-between"><span>Cloud Firestore</span> <span class="text-slate-400 font-mono">Online</span></li>
+                </ul>
+            </div>
+
+            <!-- SDK & Deployment tools -->
+            <div class="bg-obsidian-800/85 p-5 rounded-2xl border border-white/5 space-y-3.5 hover:border-android-500/20 transition-all">
+                <div class="w-8 h-8 bg-android-500/10 rounded-xl flex items-center justify-center text-android-500">
+                    <i class="fa-solid fa-gears text-xs"></i>
+                </div>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">SDK & Deployment</h3>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                    <li class="flex items-center justify-between"><span>Android SDK</span> <span class="text-android-500 font-mono font-bold">Core</span></li>
+                    <li class="flex items-center justify-between"><span>JUnit Testing</span> <span class="text-slate-400 font-mono">Unit tests</span></li>
+                    <li class="flex items-center justify-between"><span>Crashlytics</span> <span class="text-slate-400 font-mono">Debugs</span></li>
+                    <li class="flex items-center justify-between"><span>Play Store Deploy</span> <span class="text-slate-400 font-mono">Publish</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Languages Block (Sourced from Resuma01.pdf and Resume 2026.docx) -->
+        <div class="mt-6 bg-obsidian-800/40 p-5 rounded-2xl border border-white/5">
+            <h4 class="text-[10px] font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-language text-android-500"></i> Languages Spoken (C2 Level Proficiency)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+                <div class="p-3 bg-obsidian-900/60 rounded-xl border border-white/5 flex justify-between items-center">
+                    <span class="font-bold text-slate-300">English</span>
+                    <span class="text-[9px] bg-emerald-500/10 text-emerald-400 font-bold px-2 py-0.5 rounded-full font-mono">Native</span>
+                </div>
+                <div class="p-3 bg-obsidian-900/60 rounded-xl border border-white/5 flex justify-between items-center">
+                    <span class="font-bold text-slate-300">Urdu</span>
+                    <span class="text-[9px] bg-emerald-500/10 text-emerald-400 font-bold px-2 py-0.5 rounded-full font-mono">Native</span>
+                </div>
+                <div class="p-3 bg-obsidian-900/60 rounded-xl border border-white/5 flex justify-between items-center">
+                    <span class="font-bold text-slate-300">Sindhi</span>
+                    <span class="text-[9px] bg-emerald-500/10 text-emerald-400 font-bold px-2 py-0.5 rounded-full font-mono">Native</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PROJECTS -->
+    <section id="projects" class="bg-obsidian-800/40 py-16 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                
+                <!-- Project Selection Side -->
+                <div class="w-full lg:w-7/12 space-y-5">
+                    <div>
+                        <span class="text-[10px] text-android-500 font-bold uppercase tracking-widest">Step 6 of 6</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Projects & Simulator</h2>
+                        <p class="text-xs text-slate-400 mt-1">Click on any project card below to run a visual live demo inside the simulated phone screen on the right!</p>
+                        <div class="w-10 h-1 bg-android-500 mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        
+                        <!-- Project 1: Hunermand -->
+                        <button onclick="selectProject('hunermand')" id="btn-hunermand" class="w-full text-left p-4 rounded-2xl bg-obsidian-800/90 border border-white/5 hover:border-android-500/40 transition-all duration-300 focus:outline-none project-card active-project border-android-500/50">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="px-2 py-0.5 bg-android-500/10 text-android-500 text-[9px] font-bold rounded font-mono">Kotlin & Firebase</span>
+                                <span class="text-[9px] text-slate-500 font-mono">Local Job Matcher</span>
+                            </div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-android-500 rounded-full animate-ping"></span>
+                                Hunermand Application
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Connects local experts (Hunermands) with clients (Zaroratmands) for real-time, location-based job matching. Supports secure profile settings and direct communication.
+                            </p>
+                            <div class="mt-2.5 flex gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Kotlin</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Firebase RTD</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">XML layouts</span>
+                            </div>
+                        </button>
+
+                        <!-- Project 2: JOBVERSE -->
+                        <button onclick="selectProject('jobverse')" id="btn-jobverse" class="w-full text-left p-4 rounded-2xl bg-obsidian-800/90 border border-white/5 hover:border-android-500/40 transition-all duration-300 focus:outline-none project-card">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="px-2 py-0.5 bg-android-500/10 text-android-500 text-[9px] font-bold rounded font-mono">Kotlin & Jetpack Compose</span>
+                                <span class="text-[9px] text-slate-500 font-mono">Job Search Platform</span>
+                            </div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
+                                JOBVERSE Platform
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                A search and hiring system for Android. Features login, search by keyword, customizable job alerts, over 10,000+ employers list, location-based sorting, and a dynamic bottom navigation bar.
+                            </p>
+                            <div class="mt-2.5 flex gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Jetpack Compose</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">SQLite</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Coroutines</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">SHA-256</span>
+                            </div>
+                        </button>
+
+                        <!-- Project 3: Food Ordering App (New Addition) -->
+                        <button onclick="selectProject('foodapp')" id="btn-foodapp" class="w-full text-left p-4 rounded-2xl bg-obsidian-800/90 border border-white/5 hover:border-android-500/40 transition-all duration-300 focus:outline-none project-card">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="px-2 py-0.5 bg-android-500/10 text-android-500 text-[9px] font-bold rounded font-mono">Java/Kotlin & Real-time Delivery</span>
+                                <span class="text-[9px] text-slate-500 font-mono">E-Delivery Platform</span>
+                            </div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
+                                Food Ordering Application
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Developed a user-friendly mobile application that allows customers to browse restaurants, view menus, place orders, and track deliveries in real-time. Designed to provide a seamless, quick, and reliable experience.
+                            </p>
+                            <div class="mt-2.5 flex gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">UI Elements</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Realtime Track</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Menu System</span>
+                            </div>
+                        </button>
+
+                        <!-- Project 4: M&A Shop -->
+                        <button onclick="selectProject('mashop')" id="btn-mashop" class="w-full text-left p-4 rounded-2xl bg-obsidian-800/90 border border-white/5 hover:border-android-500/40 transition-all duration-300 focus:outline-none project-card">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="px-2 py-0.5 bg-android-500/10 text-android-500 text-[9px] font-bold rounded font-mono">Kotlin & MVVM Architecture</span>
+                                <span class="text-[9px] text-slate-500 font-mono">Sneakers Store App</span>
+                            </div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-slate-500 rounded-full"></span>
+                                M&A Sneakers E-Commerce
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                Sports footwear e-store app using structured MVVM layers. Features secure client sign-in, Cloud Firestore databases, item cart management, and easy checkout pages with Cash on Delivery (COD).
+                            </p>
+                            <div class="mt-2.5 flex gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">MVVM Pattern</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Cloud Firestore</span>
+                                <span class="px-2 py-0.5 bg-obsidian-900 text-[9px] font-mono text-slate-300 rounded border border-white/5">Firebase Storage</span>
+                            </div>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Simulated Smartphone Display Side -->
+                <div class="w-full lg:w-5/12 flex flex-col items-center justify-center">
+                    <div class="relative mx-auto w-64 sm:w-[280px] h-[540px] bg-obsidian-900 border-[8px] border-obsidian-800 rounded-[36px] shadow-2xl overflow-hidden ring-1 ring-white/10">
+                        
+                        <!-- Smart Notch -->
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-28 h-5 bg-obsidian-800 rounded-b-xl z-30 flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-obsidian-900 mr-2"></div>
+                            <div class="w-8 h-0.5 bg-obsidian-900 rounded-full"></div>
+                        </div>
+
+                        <!-- Simulated Screen Viewport -->
+                        <div class="w-full h-full bg-obsidian-900 p-3.5 pt-7 pb-4 flex flex-col justify-between select-none relative" id="simulatorScreen">
+                            <!-- Injected Mock Content Container -->
+                            <div class="flex-grow flex flex-col justify-between h-full" id="appMockContainer"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Caption tag -->
+                    <span class="text-[9px] text-slate-500 font-mono mt-3.5 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-android-500 animate-pulse"></span> Dynamic Android App Simulator
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-obsidian-950 py-12 border-t border-white/5 text-center text-slate-500 text-xs space-y-3.5">
+        <div class="flex items-center justify-center gap-2 text-slate-300 font-bold text-sm">
+            <i class="fa-brands fa-android text-android-500"></i> Pure Native App Standards
+        </div>
+        <p>&copy; 2026 Taqi Ur Rehman. All app details and UI layouts reserved.</p>
+        
+        <!-- Social Profiles -->
+        <div class="flex justify-center gap-4 text-slate-400 text-base pt-2">
+            <a href="https://www.linkedin.com/in/taqi-ur-rehman-a49192305" target="_blank" class="hover:text-android-500 transition-colors" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/taqishaikh60" target="_blank" class="hover:text-android-500 transition-colors" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:taqishaikh60@gmail.com" class="hover:text-android-500 transition-colors" aria-label="Email Me"><i class="fa-solid fa-envelope"></i></a>
+            <a href="tel:+923341855011" class="hover:text-android-500 transition-colors" aria-label="Call Me"><i class="fa-solid fa-phone"></i></a>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Dictionary mapping simulated layouts for instant phone render
+        const projectData = {
+            hunermand: `
+                <div class="flex-grow flex flex-col justify-between h-full">
+                    <!-- Phone Head -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-6 h-6 bg-android-500 rounded flex items-center justify-center text-obsidian-900 text-xs font-bold">
+                                <i class="fa-solid fa-screwdriver-wrench text-[10px]"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-bold text-white leading-none">Hunermand</h4>
+                                <span class="text-[8px] text-slate-500">Local Expert Matcher</span>
+                            </div>
+                        </div>
+                        <span class="text-[7px] text-android-500 bg-android-500/10 px-1.5 py-0.2 rounded font-bold">Online</span>
+                    </div>
+
+                    <!-- Main screen scroll view -->
+                    <div class="my-2 space-y-2 flex-grow overflow-y-auto max-h-[320px] pr-0.5">
+                        <div class="bg-obsidian-800 p-2 rounded-lg border border-white/5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-magnifying-glass text-slate-500 text-[10px]"></i>
+                            <span class="text-[8px] text-slate-500">Search electricians, plumbers...</span>
+                        </div>
+
+                        <!-- Active Request Entry -->
+                        <div class="bg-gradient-to-tr from-android-500/10 to-transparent p-2.5 rounded-lg border border-android-500/20">
+                            <span class="text-[7px] bg-android-500 text-obsidian-900 font-bold px-1.5 py-0.5 rounded uppercase">Near You</span>
+                            <h5 class="text-[9px] font-bold text-white mt-1">Plumbing Fix Needed</h5>
+                            <p class="text-[8px] text-slate-400">Jamshoro Sector C • 0.3 km</p>
+                            <div class="mt-2 flex gap-1.5">
+                                <button class="flex-1 py-1 bg-android-500 text-obsidian-900 font-bold text-[8px] rounded">Accept Match</button>
+                                <button class="flex-1 py-1 bg-obsidian-800 text-slate-400 text-[8px] rounded">Ignore</button>
+                            </div>
+                        </div>
+
+                        <!-- Categories Grid -->
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div class="bg-obsidian-800 p-2 rounded-lg text-center border border-white/5">
+                                <i class="fa-solid fa-bolt text-yellow-500 text-[10px] block mb-1"></i>
+                                <span class="text-[8px] text-white block font-bold">Electrician</span>
+                                <span class="text-[7px] text-slate-500 block">15 Active</span>
+                            </div>
+                            <div class="bg-obsidian-800 p-2 rounded-lg text-center border border-white/5">
+                                <i class="fa-solid fa-wrench text-blue-400 text-[10px] block mb-1"></i>
+                                <span class="text-[8px] text-white block font-bold">Plumber</span>
+                                <span class="text-[7px] text-slate-500 block">7 Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="border-t border-white/5 pt-2 flex justify-around text-slate-500 text-[8px]">
+                        <div class="text-center text-android-500"><i class="fa-solid fa-house text-[9px] block"></i><span>Home</span></div>
+                        <div class="text-center"><i class="fa-solid fa-message text-[9px] block"></i><span>Chats</span></div>
+                        <div class="text-center"><i class="fa-solid fa-user text-[9px] block"></i><span>Profile</span></div>
+                    </div>
+                </div>
+            `,
+            jobverse: `
+                <div class="flex-grow flex flex-col justify-between h-full">
+                    <!-- Phone Head -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                        <div>
+                            <h4 class="text-[10px] font-bold text-white leading-none">JOBVERSE</h4>
+                            <span class="text-[8px] text-slate-500">10,000+ Active Recruiters</span>
+                        </div>
+                        <i class="fa-solid fa-bell text-slate-400 text-[10px] animate-pulse"></i>
+                    </div>
+
+                    <!-- Job feed list -->
+                    <div class="my-2 space-y-2 flex-grow overflow-y-auto max-h-[320px] pr-0.5">
+                        <div class="bg-obsidian-800 p-2 rounded-lg flex items-center justify-between border border-white/5">
+                            <span class="text-[8px] text-slate-300">Keyword: Android Developer</span>
+                            <i class="fa-solid fa-sliders text-android-500 text-[8px]"></i>
+                        </div>
+
+                        <!-- Premium Job Card -->
+                        <div class="bg-obsidian-800 p-2.5 rounded-lg border border-white/5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h5 class="text-[9px] font-bold text-white leading-none">Kotlin Dev Required</h5>
+                                    <span class="text-[8px] text-android-500 mt-0.5 block font-semibold">Tech Labs Pakistan</span>
+                                </div>
+                                <span class="text-[7px] bg-slate-700 px-1 rounded text-slate-300 font-mono">Hybrid</span>
+                            </div>
+                            <p class="text-[8px] text-slate-400 leading-normal">Requires clean Kotlin code and structural UI components.</p>
+                            <div class="flex justify-between items-center pt-1 border-t border-white/5">
+                                <span class="text-[8px] text-white font-bold font-mono">Rs. 85k - 110k</span>
+                                <button class="px-2 py-0.5 bg-android-500 text-obsidian-900 font-bold text-[8px] rounded">Quick Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="border-t border-white/5 pt-2 flex justify-around text-slate-500 text-[8px]">
+                        <div class="text-center text-android-500"><i class="fa-solid fa-briefcase text-[9px] block"></i><span>Jobs</span></div>
+                        <div class="text-center"><i class="fa-regular fa-bookmark text-[9px] block"></i><span>Saved</span></div>
+                        <div class="text-center"><i class="fa-solid fa-gear text-[9px] block"></i><span>Settings</span></div>
+                    </div>
+                </div>
+            `,
+            foodapp: `
+                <div class="flex-grow flex flex-col justify-between h-full">
+                    <!-- Phone Head -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-6 h-6 bg-orange-500 rounded flex items-center justify-center text-white text-xs font-bold">
+                                <i class="fa-solid fa-utensils text-[9px]"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-bold text-white leading-none">TastyBites</h4>
+                                <span class="text-[8px] text-slate-500">Real-time Order Tracking</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-cart-shopping text-slate-400 text-[10px]"></i>
+                    </div>
+
+                    <!-- Scroll Feed -->
+                    <div class="my-2 space-y-2 flex-grow overflow-y-auto max-h-[320px] pr-0.5">
+                        
+                        <!-- Search Box -->
+                        <div class="bg-obsidian-800 p-2 rounded-lg border border-white/5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-magnifying-glass text-slate-500 text-[9px]"></i>
+                            <span class="text-[8px] text-slate-500">Search burgers, pizzas, desserts...</span>
+                        </div>
+
+                        <!-- Live Delivery Track Banner -->
+                        <div class="bg-orange-500/10 border border-orange-500/20 p-2.5 rounded-lg space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[8px] text-orange-400 font-bold uppercase tracking-wider">Delivery Tracker</span>
+                                <span class="text-[7px] bg-orange-500/20 text-orange-400 px-1.5 py-0.2 rounded font-bold font-mono">15 Mins Left</span>
+                            </div>
+                            <p class="text-[8px] text-slate-300">Rider picked up your Crispy Cheeseburger!</p>
+                            <!-- Visual Progress bar -->
+                            <div class="w-full bg-obsidian-800 h-1 rounded-full overflow-hidden">
+                                <div class="bg-orange-500 h-1 w-2/3 rounded-full animate-pulse"></div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Quick Choices -->
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div class="bg-obsidian-800 p-2 rounded-lg border border-white/5 text-center">
+                                <span class="text-[14px] block">🍔</span>
+                                <span class="text-[8px] text-white font-bold block mt-0.5">Burgers</span>
+                            </div>
+                            <div class="bg-obsidian-800 p-2 rounded-lg border border-white/5 text-center">
+                                <span class="text-[14px] block">🍕</span>
+                                <span class="text-[8px] text-white font-bold block mt-0.5">Pizza</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="border-t border-white/5 pt-2 flex justify-around text-slate-500 text-[8px]">
+                        <div class="text-center text-orange-400"><i class="fa-solid fa-bowl-food text-[9px] block"></i><span>Order</span></div>
+                        <div class="text-center"><i class="fa-solid fa-map-location text-[9px] block"></i><span>Track</span></div>
+                        <div class="text-center"><i class="fa-regular fa-user text-[9px] block"></i><span>Account</span></div>
+                    </div>
+                </div>
+            `,
+            mashop: `
+                <div class="flex-grow flex flex-col justify-between h-full">
+                    <!-- Phone Head -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                        <span class="text-[9px] font-bold text-white tracking-wider uppercase">M&A Sneakers Store</span>
+                        <div class="relative">
+                            <i class="fa-solid fa-cart-shopping text-slate-300 text-xs"></i>
+                            <span class="absolute -top-1 -right-1.5 w-2.5 h-2.5 bg-android-500 text-[7px] text-obsidian-900 font-extrabold rounded-full flex items-center justify-center">1</span>
+                        </div>
+                    </div>
+
+                    <!-- Shop Feed -->
+                    <div class="my-2 space-y-2 flex-grow overflow-y-auto max-h-[320px] pr-0.5">
+                        <div class="bg-obsidian-800 rounded-xl border border-white/5 overflow-hidden">
+                            <div class="h-16 bg-obsidian-950 flex items-center justify-center text-slate-400 relative">
+                                <i class="fa-solid fa-shoe-prints -rotate-45 text-2xl"></i>
+                                <span class="absolute top-1 right-1 text-[6px] bg-red-500 text-white font-bold px-1.5 py-0.2 rounded">BESTSELLER</span>
+                            </div>
+                            <div class="p-2">
+                                <h5 class="text-[9px] font-bold text-white leading-none">Air Zoom Athletic</h5>
+                                <div class="mt-1 flex justify-between items-center">
+                                    <span class="text-[8px] text-slate-300 font-bold font-mono">Rs. 18,500</span>
+                                    <button class="px-2 py-0.5 bg-android-500 text-obsidian-900 font-bold text-[7px] rounded">Purchase</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="border-t border-white/5 pt-2 flex justify-around text-slate-500 text-[8px]">
+                        <div class="text-center text-android-500"><i class="fa-solid fa-shop text-[9px] block"></i><span>Shop</span></div>
+                        <div class="text-center"><i class="fa-solid fa-truck-fast text-[9px] block"></i><span>Orders</span></div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Select and update simulated projects
+        function selectProject(projectId) {
+            // Remove active states from buttons
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                card.classList.remove('active-project', 'border-android-500/50');
+                // Replace live pulsing dot back to normal gray dot
+                const dot = card.querySelector('h3 span');
+                if (dot) {
+                    dot.className = "w-1.5 h-1.5 bg-slate-500 rounded-full";
+                }
+            });
+            
+            // Apply active styles to clicked button
+            const activeBtn = document.getElementById(`btn-${projectId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active-project', 'border-android-500/50');
+                const dot = activeBtn.querySelector('h3 span');
+                if (dot) {
+                    dot.className = "w-1.5 h-1.5 bg-android-500 rounded-full animate-ping";
+                }
+            }
+
+            // Inject simulated mockup screen
+            const mockContainer = document.getElementById('appMockContainer');
+            mockContainer.innerHTML = projectData[projectId];
+            
+            // Play a light screen resize scale animation
+            const simScreen = document.getElementById('simulatorScreen');
+            simScreen.classList.add('scale-[0.98]');
+            setTimeout(() => {
+                simScreen.classList.remove('scale-[0.98]');
+            }, 120);
+        }
+
+        // Initialize view with default project
+        window.addEventListener('DOMContentLoaded', () => {
+            selectProject('hunermand');
+        });
+
+        // Copy Text tool using fallback clipboard engine
+        function copyText(text, messageText) {
+            const tempInput = document.createElement('input');
+            document.body.appendChild(tempInput);
+            tempInput.value = text;
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToastMessage(messageText);
+        }
+
+        // Toast Trigger popup animations
+        function showToastMessage(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

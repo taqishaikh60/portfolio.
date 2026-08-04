@@ -48,12 +48,11 @@
 
   /* ---------- HERO ---------- */
   .hero{padding:88px 0 76px; border-bottom:1px solid var(--line);}
-  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
   .eyebrow{display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-2); margin-bottom:22px;}
   .eyebrow::before{content:""; width:28px; height:1px; background:var(--accent-2);}
   h1.headline{font-size:clamp(34px,4.6vw,54px); line-height:1.06; margin-bottom:18px;}
   .hero p.role{font-family:var(--sans); font-weight:600; font-size:16px; color:var(--accent); margin-bottom:20px; text-transform:uppercase; letter-spacing:.06em; font-size:13px;}
-  .hero p.lede{color:var(--ink-soft); font-size:16px; max-width:52ch; margin-bottom:34px;}
+  .hero p.lede{color:var(--ink-soft); font-size:16px; max-width:60ch; margin-bottom:34px;}
   .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
   .btn{font-family:var(--sans); font-weight:600; font-size:13.5px; letter-spacing:.02em; padding:14px 28px; border-radius:2px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:background .15s ease, color .15s ease, border-color .15s ease; border:1px solid var(--ink); cursor:pointer;}
   .btn-primary{background:var(--ink); color:#fff;}
@@ -67,12 +66,6 @@
   .hero-stats b{display:block; font-family:var(--serif); font-size:22px; font-weight:600;}
   .hero-stats span{font-size:12px; color:var(--ink-soft);}
 
-  .hero-frame{
-    aspect-ratio:4/5; border:1px solid var(--line); background:var(--panel);
-    display:flex; align-items:center; justify-content:center; position:relative;
-  }
-  .hero-frame::before{content:""; position:absolute; inset:14px; border:1px solid var(--line);}
-
   /* ---------- SECTION HEADS ---------- */
   .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:44px; border-bottom:1px solid var(--line); padding-bottom:22px;}
   .sec-head .eyebrow{margin-bottom:10px;}
@@ -82,11 +75,9 @@
   section.tint{background:#F4F3EF; border-bottom:1px solid var(--line);}
 
   /* ---------- ABOUT ---------- */
-  .about-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px;}
-  .about-frame{aspect-ratio:3/4; border:1px solid var(--line); background:var(--panel); position:relative;}
-  .about-frame::before{content:""; position:absolute; inset:12px; border:1px solid var(--line);}
+  .about-copy{max-width:74ch;}
   .about-copy p{color:var(--ink-soft); font-size:15.5px; margin:0 0 18px;}
-  .fact-list{margin-top:28px; border-top:1px solid var(--line);}
+  .fact-list{margin-top:28px; border-top:1px solid var(--line); max-width:520px;}
   .fact-row{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-size:14px; gap:16px;}
   .fact-row dt{color:var(--ink-soft);}
   .fact-row dd{margin:0; font-weight:600; text-align:right;}
@@ -117,11 +108,10 @@
 
   /* ---------- PROJECTS ---------- */
   .project-list{display:flex; flex-direction:column;}
-  .proj-row{display:grid; grid-template-columns:0.55fr 1.45fr; gap:40px; padding:36px 0; border-bottom:1px solid var(--line); align-items:center;}
+  .proj-row{padding:36px 0; border-bottom:1px solid var(--line);}
   .proj-row:first-child{padding-top:0;}
-  .proj-frame{aspect-ratio:4/3; border:1px solid var(--line); background:var(--panel); position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;}
-  .proj-frame .index{position:absolute; top:12px; left:14px; font-family:var(--serif); font-size:13px; color:var(--ink-soft);}
-  .proj-frame svg{opacity:.85;}
+  .proj-body{max-width:70ch;}
+  .proj-body .index{font-family:var(--serif); font-size:13px; color:var(--ink-soft); display:block; margin-bottom:10px;}
   .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
   .tag{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:5px 10px; border:1px solid var(--line); color:var(--ink-soft);}
   .proj-body h3{font-size:22px; margin-bottom:12px;}
@@ -162,14 +152,10 @@
     .nav-links.open{transform:translateY(0);}
     .nav-links a{display:block; padding:16px 28px; border-bottom:1px solid var(--line);}
     .burger{display:block;}
-    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
-    .hero-frame{order:-1; max-width:280px; margin:0 auto;}
-    .about-frame{order:-1; max-width:280px; margin:0 auto;}
+    .contact-grid{grid-template-columns:1fr;}
     .service-list{grid-template-columns:1fr 1fr;}
     .skill-cats{grid-template-columns:1fr;}
     .mini-cols{grid-template-columns:1fr; gap:28px;}
-    .proj-row{grid-template-columns:1fr; gap:20px;}
-    .proj-frame{max-width:320px;}
     .form-row{grid-template-columns:1fr;}
   }
   @media (max-width:520px){
@@ -207,7 +193,7 @@
 <main>
   <!-- ================= HERO ================= -->
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div>
         <span class="eyebrow">Mobile Application Developer</span>
         <h1 class="headline">Taqi Ur Rehman</h1>
@@ -224,27 +210,12 @@
           <div class="stat"><b>IIT Hyderabad</b><span>Development internship, 2024</span></div>
         </div>
       </div>
-      <!-- EDIT ME: replace this frame with your own professional photo -->
-      <div class="hero-frame" aria-hidden="true">
-        <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1">
-          <rect x="6" y="2" width="12" height="20" rx="1.5"/>
-          <line x1="6" y1="18" x2="18" y2="18"/>
-          <circle cx="12" cy="20" r=".6" fill="var(--accent)"/>
-        </svg>
-      </div>
     </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="section" id="about">
-    <div class="wrap about-grid">
-      <!-- EDIT ME: replace with a real photo -->
-      <div class="about-frame" aria-hidden="true">
-        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="1">
-          <path d="M12 2 L20 7 V17 L12 22 L4 17 V7 Z"/>
-          <path d="M8 11.5 L11 14.5 L16 8.5"/>
-        </svg>
-      </div>
+    <div class="wrap">
       <div class="about-copy">
         <span class="eyebrow">About</span>
         <h2 style="font-size:clamp(24px,3vw,32px); margin-bottom:20px;">Background</h2>
@@ -344,13 +315,8 @@
       <div class="project-list">
 
         <div class="proj-row">
-          <div class="proj-frame">
-            <span class="index">01</span>
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1">
-              <rect x="6" y="2" width="12" height="20" rx="1.5"/><line x1="6" y1="18" x2="18" y2="18"/>
-            </svg>
-          </div>
           <div class="proj-body">
+            <span class="index">01</span>
             <span class="proj-status">In progress</span>
             <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Firebase</span><span class="tag">SQLite</span><span class="tag">Coroutines</span></div>
             <h3>Jobverse</h3>
@@ -360,13 +326,8 @@
         </div>
 
         <div class="proj-row">
-          <div class="proj-frame">
-            <span class="index">02</span>
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1">
-              <circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>
-            </svg>
-          </div>
           <div class="proj-body">
+            <span class="index">02</span>
             <span class="proj-status">Personal project</span>
             <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">Firebase Realtime DB</span><span class="tag">XML</span></div>
             <h3>Hunermand</h3>
@@ -376,13 +337,8 @@
         </div>
 
         <div class="proj-row">
-          <div class="proj-frame">
-            <span class="index">03</span>
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1">
-              <rect x="3" y="7" width="18" height="12" rx="1.5"/><circle cx="12" cy="13" r="3"/>
-            </svg>
-          </div>
           <div class="proj-body">
+            <span class="index">03</span>
             <span class="proj-status">Under development</span>
             <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">YOLOv8</span><span class="tag">Stable Diffusion</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></div>
             <h3>ModifyPK</h3>
@@ -392,13 +348,8 @@
         </div>
 
         <div class="proj-row">
-          <div class="proj-frame">
-            <span class="index">04</span>
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1">
-              <path d="M4 4h2l1.4 10.6a2 2 0 002 1.4h7.2a2 2 0 002-1.7L20 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>
-            </svg>
-          </div>
           <div class="proj-body">
+            <span class="index">04</span>
             <span class="proj-status">Personal project</span>
             <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">MVVM</span><span class="tag">Firebase</span><span class="tag">XML</span></div>
             <h3>M&amp;A Shop</h3>
